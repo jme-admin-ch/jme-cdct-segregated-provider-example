@@ -132,5 +132,24 @@
                 </plugins>
             </build>
         </profile>
+        <!-- Skips the Pact provider verification, which fetches pacts from a Pact Broker. Used by the GitHub
+             validation build, which has no Pact Broker. -->
+        <profile>
+            <id>skip-pact-provider-test</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <excludes>
+                                <exclude>**/TaskControllerProviderTest.java</exclude>
+                                <exclude>**/UserControllerProviderTest.java</exclude>
+                            </excludes>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
     </profiles>
 </project>
